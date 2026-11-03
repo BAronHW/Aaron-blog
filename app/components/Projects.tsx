@@ -23,7 +23,7 @@ export default function Projects() {
           transition={{ duration: 0.4, delay: i * 0.05, ease: 'easeOut' }}
           viewport={{ once: true }}
         >
-          <div onClick={() => router.push(`/projects/${project.id}`)} className="block h-full cursor-pointer">
+          <div onClick={() => router.push(`/projects/${project.slug}`)} className="block h-full cursor-pointer">
           <Card className="bg-[#252320] ring-0 shadow-none h-full flex flex-col hover:bg-[#2e2b27] transition-colors">
             <CardHeader className="pb-3">
               <div className="flex items-center gap-2 mb-1">

@@ -1,0 +1,20 @@
+CaseCompass is a legal case management tool designed to help lawyers digitally track, search, and interact with their cases and documents. It uses a RAG pipeline to allow attorneys to query their case files in natural language, with AI-powered contract analysis and automated drafting built on top.
+
+## Features
+
+- Session auth with JWT and Google sign-in
+- RAG system for natural language querying of cases and documents
+- Contract logical analysis and automated drafting
+- Cloud file storage with AWS S3
+- AI-powered document categorisation
+- Background job processing via BullMQ and Redis
+
+## Architecture
+
+![Case Compass system architecture](/case-compass-architecture.png)
+
+- TypeScript monorepo with separate backend, frontend, and shared packages
+- Express.js REST API on Node.js backend
+- React.js frontend
+- Redis + BullMQ for async background processing
+- AWS S3 for document storage

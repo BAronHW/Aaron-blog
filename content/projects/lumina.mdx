@@ -1,0 +1,16 @@
+Lumina is agent tracing software for observing and debugging LLM agent behaviour. It provides a visual interface for inspecting agent traces, understanding decision chains, and identifying failure points across multi-step pipelines.
+
+## Features
+
+- Trace capture and visualisation for LLM agent runs
+- Step-by-step inspection of tool calls, inputs, and outputs
+- Support for multi-agent and nested agent architectures
+- Backend built with Scala, http4s, and Skunk for structured trace storage
+- React frontend with Mantine for the trace explorer UI
+
+## Architecture
+
+- Scala backend using http4s for the HTTP layer and Skunk for PostgreSQL access
+- Traces are streamed from agents and persisted for async inspection
+- React frontend communicates with the backend over a REST API
+- Mantine component library for the UI

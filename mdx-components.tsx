@@ -1,5 +1,6 @@
 import React, { ComponentPropsWithoutRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { highlight } from 'sugar-high';
 
 type HeadingProps = ComponentPropsWithoutRef<'h1'>;
@@ -15,38 +16,38 @@ const components = {
   ),
   h2: (props: HeadingProps) => (
     <h2
-      className="text-gray-800 dark:text-zinc-200 font-medium mt-8 mb-3"
+      className="text-zinc-100 font-medium mt-10 mb-4"
       {...props}
     />
   ),
   h3: (props: HeadingProps) => (
     <h3
-      className="text-gray-800 dark:text-zinc-200 font-medium mt-8 mb-3"
+      className="text-zinc-200 font-medium mt-8 mb-3"
       {...props}
     />
   ),
-  h4: (props: HeadingProps) => <h4 className="font-medium" {...props} />,
+  h4: (props: HeadingProps) => <h4 className="text-zinc-200 font-medium mt-6 mb-2" {...props} />,
   p: (props: ParagraphProps) => (
-    <p className="text-gray-800 dark:text-zinc-300 leading-snug" {...props} />
+    <p className="text-zinc-400 leading-relaxed mb-4" {...props} />
   ),
   ol: (props: ListProps) => (
     <ol
-      className="text-gray-800 dark:text-zinc-300 list-decimal pl-5 space-y-2"
+      className="text-zinc-400 list-decimal pl-5 space-y-2 mb-4"
       {...props}
     />
   ),
   ul: (props: ListProps) => (
     <ul
-      className="text-gray-800 dark:text-zinc-300 list-disc pl-5 space-y-1"
+      className="text-zinc-400 list-disc pl-5 space-y-2 mb-4"
       {...props}
     />
   ),
-  li: (props: ListItemProps) => <li className="pl-1" {...props} />,
+  li: (props: ListItemProps) => <li className="pl-1 leading-relaxed" {...props} />,
   em: (props: ComponentPropsWithoutRef<'em'>) => (
     <em className="font-medium" {...props} />
   ),
   strong: (props: ComponentPropsWithoutRef<'strong'>) => (
-    <strong className="font-medium" {...props} />
+    <strong className="text-zinc-200 font-medium" {...props} />
   ),
   a: ({ href, children, ...props }: AnchorProps) => {
     const className =
@@ -100,6 +101,16 @@ const components = {
         ))}
       </tbody>
     </table>
+  ),
+  img: ({ src, alt }: ComponentPropsWithoutRef<'img'>) => (
+    <Image
+      src={src as string ?? ''}
+      alt={alt ?? ''}
+      width={600}
+      height={400}
+      className="rounded-lg w-full max-w-lg my-4"
+      unoptimized
+    />
   ),
   blockquote: (props: BlockquoteProps) => (
     <blockquote

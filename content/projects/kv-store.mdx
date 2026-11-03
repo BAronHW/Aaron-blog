@@ -1,0 +1,75 @@
+A key-value store built from scratch in C, featuring a custom lexer and top-down parser. The project implements a full REPL with support for TTL-based expiry, file persistence, and a hash map with chained collision handling, all without external dependencies.
+
+## Features
+
+- SET, GET, DELETE, EXISTS operations
+- TTL-based key expiry
+- LIST, COUNT, CLEAR for store inspection
+- SAVE and LOAD for file persistence
+- Flexible syntax: spaces around `(`, `)`, `,` are optional
+- AddressSanitizer build target for memory safety checks
+
+## Architecture
+
+- `kv_store.c`: REPL entry point and command dispatch
+- `lexer.c/h`: tokenizer that splits raw input into a flat token stream
+- `parser.c/h`: top-down parser that validates token sequences and builds command structs
+- `hash_table.c/h`: hash map with string keys/values and chained collision handling
+- Pipeline: raw input → `tokenize()` → `parse_tokens()` → dispatch → hash table ops
+
+## Build
+
+```
+make kv_store           # normal build
+make kv_store-asan      # build with AddressSanitizer
+make clean
+
+./build/kv_store
+```
+
+## Example Usage
+
+```
+SET(foo, bar)
+SET( foo , bar )   # spaces are optional
+GET(foo)
+EXISTS(foo)
+TTL(foo, 60)
+LIST
+COUNT
+SAVE(mystore)
+LOAD(mystore)
+DELETE(foo)
+CLEAR
+EXIT
+```
+
+## Future Development
+
+Three issues remain before the kv-store capstone is complete.
+
+**Live node count** is the smallest: add a `count` field to `Hash_Map`, increment on insert, decrement on delete, reset on clear, and `count_hash_map` becomes a one-liner.
+
+**LOAD dedup** requires the dynamic array already started: store loaded filenames and check on each `LOAD` call to avoid reloading the same file twice.
+
+**Unit tests** are open-ended but valuable before moving on; tests written now will catch regressions when the epoll layer lands.
+
+### epoll server
+
+Once the issues are closed, the natural next step is wrapping the kv-store in a TCP server. The existing `parse_tokens → execute_command` pipeline stays untouched; you just replace `fgets` from stdin with reads from client sockets. The architecture is: one thread running an epoll event loop accepting connections and reading data, a thread pool of workers executing commands, and a mutex guarding the hash map. This is the same basic shape as Redis: single-threaded I/O multiplexing with a shared in-memory store.
+
+## Grammar
+
+```
+set_cmd    → SET ( IDENT , IDENT )
+get_cmd    → GET ( IDENT )
+delete_cmd → DELETE ( IDENT )
+exists_cmd → EXISTS ( IDENT )
+ttl_cmd    → TTL ( IDENT , NUMBER )
+list_cmd   → LIST
+count_cmd  → COUNT
+clear_cmd  → CLEAR
+save_cmd   → SAVE ( IDENT )
+load_cmd   → LOAD ( IDENT )
+exit_cmd   → EXIT
+```
