@@ -1,6 +1,6 @@
 'use client'
 
-import { ReactNode } from 'react'
+import { ReactNode, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 
 type Tab = 'about' | 'blog' | 'projects'
@@ -22,10 +22,13 @@ export default function TabView({
 }) {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const active = (searchParams.get('tab') as Tab) || 'about'
+  const [active, setActive] = useState<Tab>(
+    (searchParams.get('tab') as Tab) ?? 'about'
+  )
 
   const handleTabChange = (key: Tab) => {
-    router.replace(`/?tab=${key}`, { scroll: false })
+    key === 'about' ? router.replace('/', { scroll: false }) : router.replace(`/?tab=${key}`, { scroll: false });
+    setActive(key);
   }
 
   return (
